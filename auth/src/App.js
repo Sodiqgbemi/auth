@@ -1,0 +1,32 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import "./App.css";
+import ListUser from "./components/ListUser";
+import CreateUser from "./components/CreateUser";
+import EditUser from "./components/EditUser";
+
+function App() {
+  return (
+    <div className="App">
+      <h5>React App</h5>
+
+      <BrowserRouter>
+        <ul>
+          <li>
+            <Link to="/">List Users</Link>
+          </li>
+          <li>
+            <Link to="/user/create">Create Users</Link>
+          </li>
+        </ul>
+
+        <Routes>
+          <Route index element={<ListUser />} />
+          <Route path="user/create" element={<CreateUser />} />
+          <Route path="user/:id/edit" element={<EditUser />} />
+        </Routes>
+      </BrowserRouter>
+    </div>
+  );
+}
+
+export default App;
